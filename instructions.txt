@@ -1,0 +1,143 @@
+We have a bot software. We want to switch to a UDP socket structure to enable faster data flow. We can receive data over the socket, but we can't send data. Because we're unfamiliar with sockets, we haven't been able to develop it much. Can you help us with this?
+
+We have a full request bot running on https://www.passo.com.tr/, but we're experiencing speed issues when adding tickets to our cart. There's an API that displays cart data through Signalr, but we don't know if purchasing can be done through it. Some events also have an invisible recaptcha check when adding to the cart. In protected events, the add-to-cart request can take up to 400-500ms. We use the capsolver site to resolve recaptcha. If anyone has a solution for purchasing tickets on this site as quickly as possible, we'd love to work with you.
+
+
+Our bot is air-based using C#. All we need is knowledge and tactics. Or, without needing to resolve the system's recaptcha, add-to-cart commands, etc.
+
+
+Our bot is air-based using C#. All we need is knowledge and tactics. Or, without needing to resolve the system's recaptcha, add-to-cart commands, etc.
+
+The system isn't too difficult, as some are easy to use. Conversely, it could be used for other things, perhaps with electricity.
+
+We'll run it using the information you can provide us about this site.
+
+Can you capture anything on the site that would increase our ticket withdrawal rate?
+
+We scan the blocks normally until the tickets arrive, and then when they arrive, we list and filter the seats from the link below.
+https://api.passo.com.tr/apigateway/product/api/v1/ticket/get-seat-status?serieId=&eventId=7974335&blockId=2764359&seatCategoryId=9159487
+
+After the split, you'll have enough information to purchase.
+We won't try to buy tickets with this information; we'll wait for them to run out, for example, for about 5 seconds.
+
+Later, we'll have tickets for another match from the account we're using, the important thing here is to replenish our inventory.
+
+After creating the basket, the resulting ticket information needs to be deleted from someone else's storage.
+
+Exchange this information with "https://api.passo.com.tr/apigateway/basket/api/v1/ticketbasket/remove-seat-to-basket" We will post it on the page as a request sample; load = {
+"Block ID": 2764359,
+"Cart ID": "00000000-0000-0000-0000-00000000000",
+"Event ID": 7974335,
+"Series ID": None,
+"SeatCategory ID": 9159487,
+"SeatCategoryTicketTypeId": 100,
+"SeatCategoryVariantId": 6604294,
+"Seat ID": 358186619,
+"User ID": 110302073,
+"ChannelGroup ID": 34657,
+"Seat Class ID": 117,
+"DiscountIntegration ID": 0
+}
+
+Here, we can set the basket ID to 00000000-0000-0000-0000-0000-00000000000. We can already retrieve the other vehicle information when purchasing a ticket.
+
+This process will delete this ticket from someone else's storage, and then we just need to retrieve it for ourselves.
+
+We also need to clear the sales ticket for the output of our storage.
+https://api.passo.com.tr/apigateway/basket/api/v1/ticketbasket/remove-all-seat-from-booking-basket
+We need to clear the page by discarding the request.
+
+Once our storage is cleared, we need to clear the purchase request using the information we have.
+https://api.passo.com.tr/apigateway/basket/api/v1/ticketbasket/add-seat-to-basket
+When we submit a request with this information on the page, the ticket will be added to our account.
+
+IMPORTANT: WHEN WE DELETE A TICKET FROM SOMEONE ELSE'S CART, THE ACCOUNT THAT ORIGINALLY BOUGHT IT CANNOT DISPLAY THE SEATS AND GIVES AN ERROR. THE PROBLEM IS RESOLVED WHEN THE SAME TICKET IS TRANSFERRED TO SOMEONE ELSE'S ACCOUNT. IF THE TICKET IS ON SALE AGAIN, THE ACCOUNT IS STILL UNABLE TO DISPLAY IT. DOES PURCHASING THE TICKET SOLVE THE PROBLEM? WE NEED TO TRY
+
+
+For example, there may be a few important sections like this one, which existed a few months ago but was closed.
+
+The mobile application and website API endpoints are different. There's also a signalr socket. Is it possible to buy tickets through this socket, because we can monitor the ticket flow through this socket?
+
+Can you capture anything on the site that would increase our ticket withdrawal rate?
+
+Check the requirements and the file
+
+
+👋 Hey Codemaster, can you help me with 
+
+We have a bot software. We want to switch to a UDP socket structure to enable faster data flow. We can receive data over the socket, but we can't send data. Because we're unfamiliar with sockets, we haven't been able to develop it much. Can you help us with this?
+
+
+We have a full request bot running on https://www.passo.com.tr/, but we're experiencing speed issues when adding tickets to our cart. There's an API that displays cart data through Signalr, but we don't know if purchasing can be done through it. Some events also have an invisible recaptcha check when adding to the cart. In protected events, the add-to-cart request can take up to 400-500ms. We use the capsolver site to resolve recaptcha. If anyone has a solution for purchasing tickets on this site as quickly as possible, we'd love to work with you.
+
+
+Our bot is air-based using C#. All we need is knowledge and tactics. Or, without needing to resolve the system's recaptcha, add-to-cart commands, etc.
+
+The system isn't too difficult, as some are easy to use. Conversely, it could be used for other things, perhaps with electricity.
+
+We'll run it using the information you can provide us about this site.
+
+
+We scan the blocks normally until the tickets arrive, and then when they arrive, we list and filter the seats from the link below.
+https://api.passo.com.tr/apigateway/product/api/v1/ticket/get-seat-status?serieId=&eventId=7974335&blockId=2764359&seatCategoryId=9159487
+
+After the split, you'll have enough information to purchase.
+We won't try to buy tickets with this information; we'll wait for them to run out, for example, for about 5 seconds.
+
+Later, we'll have tickets for another match from the account we're using, the important thing here is to replenish our inventory.
+
+After creating the basket, the resulting ticket information needs to be deleted from someone else's storage.
+
+Exchange this information with "https://api.passo.com.tr/apigateway/basket/api/v1/ticketbasket/remove-seat-to-basket" We will post it on the page as a request sample; load = {
+"Block ID": 2764359,
+"Cart ID": "00000000-0000-0000-0000-00000000000",
+"Event ID": 7974335,
+"Series ID": None,
+"SeatCategory ID": 9159487,
+"SeatCategoryTicketTypeId": 100,
+"SeatCategoryVariantId": 6604294,
+"Seat ID": 358186619,
+"User ID": 110302073,
+"ChannelGroup ID": 34657,
+"Seat Class ID": 117,
+"DiscountIntegration ID": 0
+}
+
+Here, we can set the basket ID to 00000000-0000-0000-0000-0000-00000000000. We can already retrieve the other vehicle information when purchasing a ticket.
+
+This process will delete this ticket from someone else's storage, and then we just need to retrieve it for ourselves.
+
+We also need to clear the sales ticket for the output of our storage.
+https://api.passo.com.tr/apigateway/basket/api/v1/ticketbasket/remove-all-seat-from-booking-basket
+We need to clear the page by discarding the request.
+
+Once our storage is cleared, we need to clear the purchase request using the information we have.
+https://api.passo.com.tr/apigateway/basket/api/v1/ticketbasket/add-seat-to-basket
+When we submit a request with this information on the page, the ticket will be added to our account.
+
+IMPORTANT: WHEN WE DELETE A TICKET FROM SOMEONE ELSE'S CART, THE ACCOUNT THAT ORIGINALLY BOUGHT IT CANNOT DISPLAY THE SEATS AND GIVES AN ERROR. THE PROBLEM IS RESOLVED WHEN THE SAME TICKET IS TRANSFERRED TO SOMEONE ELSE'S ACCOUNT. IF THE TICKET IS ON SALE AGAIN, THE ACCOUNT IS STILL UNABLE TO DISPLAY IT. DOES PURCHASING THE TICKET SOLVE THE PROBLEM? WE NEED TO TRY
+
+
+For example, there may be a few important sections like this one, which existed a few months ago but was closed.
+
+The mobile application and website API endpoints are different. There's also a signalr socket. Is it possible to buy tickets through this socket, because we can monitor the ticket flow through this socket?
+
+Can you capture anything on the site that would increase our ticket withdrawal rate?
+
+
+My request to you is that you purchase the ticket via socket passo.com.tr. We're currently adding the ticket to the cart via http request, which is slow.
+
+It's not such a long job but
+
+
+Just add the ticket to the cart from the socket
+
+passo.com.tr
+This is not our site. We write bots for this site.
+
+I don't have that much time but I need to finish it in 1-2 days.
+Is this possible? Because it's being tracked via the site's socket. There's no adding to cart.
+For example, the site does not use auth when connecting to a socket.
+We just want to add it to the cart
+Even the adding to cart part with the socket is enough for us
+I don't want you to create a program. Just sending us the code to see how you add it to the cart with a socket is enough.

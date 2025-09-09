@@ -1,0 +1,5 @@
+{
+    "powerquery.client.additionalSymbolsDirectories": [
+        "c:/Users/user/techzone/udp/.vscode/excel-pq-symbols"
+    ]
+}
